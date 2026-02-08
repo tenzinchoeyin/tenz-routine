@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenz Dragon Routine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  body {
+    font-family: 'Press Start 2P', cursive;
+    background: url('https://i.imgur.com/6u2zJYF.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #ffdd59;
+    text-shadow: 2px 2px #000;
+    margin-bottom: 30px;
+  }
+
+  .task {
+    background: rgba(0,0,0,0.6);
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  }
+
+  .task span {
+    flex: 1;
+    margin-left: 10px;
+  }
+
+  .time {
+    font-weight: bold;
+    color: #ff6f00;
+    width: 80px;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.5);
+    cursor: pointer;
+  }
+
+  #reset {
+    margin-top: 25px;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background: #ff6f00;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #reset:hover {
+    background: #ff3d00;
+  }
+
+  /* Dragon icon for each task */
+  .task span::before {
+    content: '🐲 ';
+  }
+
+  /* Optional subtle flying dragon overlay */
+  body::after {
+    content: "";
+    background: url('https://i.imgur.com/kH3hQ6s.gif') no-repeat center top;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    z-index: -1;
+  }
+</style>
+</head>
+<body>
+
+<h1>Tenz Dragon Routine</h1>
+
+<div class="task"><div class="time">9:00 AM</div><span>Wake up & freshen up</span><input type="checkbox" id="goal1"></div>
+<div class="task"><div class="time">9:30 AM</div><span>Breakfast (oats + banana / eggs + toast)</span><input type="checkbox" id="goal2"></div>
+<div class="task"><div class="time">10:15 AM</div><span>Gym - Main workout (Strength, 3x10)</span><input type="checkbox" id="goal3"></div>
+<div class="task"><div class="time">11:30 AM</div><span>Post-workout snack (Protein shake / fruit)</span><input type="checkbox" id="goal4"></div>
+<div class="task"><div class="time">12:00 PM</div><span>Sewing / Creative work (2h)</span><input type="checkbox" id="goal5"></div>
+<div class="task"><div class="time">2:00 PM</div><span>Lunch (Rice + dal + chicken/fish)</span><input type="checkbox" id="goal6"></div>
+<div class="task"><div class="time">2:30 PM</div><span>Sewing / Projects (3h)</span><input type="checkbox" id="goal7"></div>
+<div class="task"><div class="time">5:30 PM</div><span>Snack (Fruit / nuts / protein bar)</span><input type="checkbox" id="goal8"></div>
+<div class="task"><div class="time">6:00 PM</div><span>Evening workout (light cardio / abs)</span><input type="checkbox" id="goal9"></div>
+<div class="task"><div class="time">7:00 PM</div><span>Relax / shower</span><input type="checkbox" id="goal10"></div>
+<div class="task"><div class="time">8:00 PM</div><span>Dinner (light: soup / rice + veggies)</span><input type="checkbox" id="goal11"></div>
+<div class="task"><div class="time">8:30 PM</div><span>Personal / screen time</span><input type="checkbox" id="goal12"></div>
+<div class="task"><div class="time">10:30 PM</div><span>Wind down / prep for bed</span><input type="checkbox" id="goal13"></div>
+<div class="task"><div class="time">11:00 PM</div><span>Sleep</span><input type="checkbox" id="goal14"></div>
+
+<button id="reset">Reset All Goals</button>
+
+<script>
+  const goals = [
+    "goal1","goal2","goal3","goal4","goal5","goal6","goal7","goal8",
+    "goal9","goal10","goal11","goal12","goal13","goal14"
+  ];
+
+  // Load saved state
+  goals.forEach(id => {
+    const checkbox = document.getElementById(id);
+    if(localStorage.getItem(id) === "checked") checkbox.checked = true;
+
+    checkbox.addEventListener('change', () => {
+      localStorage.setItem(id, checkbox.checked ? "checked" : "unchecked");
+    });
+  });
+
+  // Reset button
+  document.getElementById('reset').addEventListener('click', () => {
+    goals.forEach(id => {
+      const checkbox = document.getElementById(id);
+      checkbox.checked = false;
+      localStorage.setItem(id, "unchecked");
+    });
+  });
+</script>
+
+</body>
+</html>
